@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Eirini Info</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root { --gold: #D4AF37; }
+        body {
+            margin: 0; padding: 20px; font-family: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: linear-gradient(180deg, #1a2a6c 0%, #b21f1f 50%, #fdbb2d 100%);
+            background-attachment: fixed; color: white; display: flex; justify-content: center;
+        }
+        .card {
+            width: 100%; max-width: 360px; background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            border-radius: 25px; padding: 25px; border: 1px solid rgba(255,255,255,0.2);
+            text-align: center; box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+        .flags-row { display: flex; justify-content: center; gap: 18px; margin-bottom: 20px; }
+        .flag-btn { font-size: 32px; cursor: pointer; filter: grayscale(0.9); transition: 0.3s; padding: 5px; -webkit-tap-highlight-color: transparent; }
+        .flag-btn.active { filter: grayscale(0); transform: scale(1.15); border-bottom: 2px solid var(--gold); }
+        
+        h1 { color: var(--gold); letter-spacing: 3px; margin: 10px 0; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); font-size: 2.2rem; }
+        .intro {
+            background: rgba(0,0,0,0.4); padding: 18px; border-radius: 15px;
+            border-left: 5px solid var(--gold); font-style: italic; text-align: left;
+            line-height: 1.6; margin-bottom: 25px; font-size: 0.95rem;
+        }
+        .menu-btn {
+            background: rgba(255,255,255,0.1); width: 100%; border: 1px solid rgba(212, 175, 55, 0.5);
+            padding: 16px; margin-bottom: 12px; border-radius: 15px; color: white;
+            font-weight: bold; font-size: 1rem; cursor: pointer; display: flex;
+            align-items: center; gap: 12px; outline: none; -webkit-tap-highlight-color: transparent;
+        }
+        .menu-btn * { pointer-events: none; }
+
+        #overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.92); z-index: 100000; justify-content: center; align-items: center;
+        }
+        .popup {
+            background: white; color: #222; width: 88%; max-width: 320px;
+            border-radius: 20px; overflow: hidden; position: relative;
+        }
+        .p-head { background: linear-gradient(to right, #1a2a6c, #801313); color: white; padding: 18px; font-weight: bold; }
+        .p-text { padding: 25px; line-height: 1.7; font-size: 1.05rem; }
+        .close-x { position: absolute; top: 10px; right: 15px; color: white; font-size: 35px; cursor: pointer; line-height: 1; z-index: 100001; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="flags-row">
+            <div class="flag-btn active" data-l="el">🇬🇷</div>
+            <div class="flag-btn" data-l="en">🇬🇧</div>
+            <div class="flag-btn" data-l="fr">🇫🇷</div>
+            <div class="flag-btn" data-l="de">🇩🇪</div>
+        </div>
+
+        <h1 id="n-val">ΕΙΡΗΝΗ</h1>
+        <div id="i-val" class="intro">"Ειρήνη: Η γαλήνη της ψυχής. Ένα όνομα που συμβολίζει την ομόνοια, την ισορροπία και την εσωτερική ηρεμία που ακτινοβολεί φως."</div>
+
+        <button class="menu-btn" data-i="0"><i class="fas fa-scroll"></i> <span id="b0">Ετυμολογία & Σημασία</span></button>
+        <button class="menu-btn" data-i="1"><i class="fas fa-dove"></i> <span id="b1">Σύμβολο Γαλήνης</span></button>
+        <button class="menu-btn" data-i="2"><i class="fas fa-cross"></i> <span id="b2">Θρησκευτική Παράδοση</span></button>
+        <button class="menu-btn" data-i="3"><i class="fas fa-sparkles"></i> <span id="b3">Προσωπικότητα</span></button>
+    </div>
+
+    <div id="overlay">
+        <div class="popup">
+            <div class="close-x">&times;</div>
+            <div id="p-t" class="p-head"></div>
+            <div id="p-d" class="p-text"></div>
+        </div>
+    </div>
+
+    <script>
+        const repo = {
+            el: { n: "ΕΙΡΗΝΗ", i: '"Ειρήνη: Η γαλήνη της ψυχής. Ένα όνομα που συμβολίζει την ομόνοια, την ισορροπία και την εσωτερική ηρεμία που ακτινοβολεί φως."', b: ["Ετυμολογία & Σημασία", "Σύμβολο Γαλήνης", "Θρησκευτική Παράδοση", "Προσωπικότητα"], d: ["Προέρχεται από το ρήμα \'είρω\' (συνδέω). Σημαίνει την κατάσταση της ομόνοιας και την απουσία ταραχής.", "Στην αρχαία Ελλάδα, η Ειρήνη ήταν θεότητα, κόρη του Δία, που προστάτευε την ευημερία και την ηρεμία των λαών.", "Η Αγία Ειρήνη η Μεγαλομάρτυς συμβολίζει την ακλόνητη πίστη, την υπομονή και την πνευματική δύναμη απέναντι στις δοκιμασίες.", "Μια Ειρήνη διακρίνεται για τη διπλωματικότητά της, την πραότητα του χαρακτήρα της και την ικανότητά της να φέρνει την αρμονία στο περιβάλλον της."] },
+            en: { n: "IRENE", i: '"Irene: The peace of the soul. A name symbolizing harmony, balance, and inner tranquility that radiates light."', b: ["Etymology & Meaning", "Symbol of Serenity", "Religious Tradition", "Personality"], d: ["Derived from the Greek verb \'eiro\' (to connect). It signifies a state of concord and the absence of turmoil.", "In Ancient Greece, Irene was the goddess of peace, a daughter of Zeus, protecting the prosperity and calm of nations.", "Saint Irene the Great Martyr symbolizes unwavering faith, patience, and spiritual strength against all trials.", "An Irene is known for her diplomacy, her gentle character, and her ability to bring harmony to her environment."] },
+            fr: { n: "IRÈNE", i: '"Irène : la paix de l\'âme. Un nom symbolisant l\'harmonie, l\'équilibre et la tranquillité intérieure qui rayonne."', b: ["Étymologie", "Symbole de Sérénité", "Tradition Religieuse", "Personnalité"], d: ["Vient du verbe grec \'eiro\' (relier). Signifie l\'état de concorde και l\'absence de conflit.", "Dans la Grèce antique, Irène était la déesse de la paix, fille de Zeus, veillant sur la prospérité des peuples.", "Sainte Irène symbolise la foi inébranlable, la patience και la force spirituelle face aux épreuves.", "Irène se distingue par sa diplomatie, sa douceur et sa capacité à instaurer l\'harmonie autour d\'elle."] },
+            de: { n: "IRENE", i: '"Irene: Der Frieden der Seele. Ein Name, der Eintracht, Gleichgewicht und innere Ruhe symbolisiert."', b: ["Etymologie", "Symbol der Ruhe", "Tradition", "Persönlichkeit"], d: ["Abgeleitet vom griechischen Verb \'eiro\' (verknüpfen). Es bedeutet den Zustand der Eintracht und des Friedens.", "In der Antike war Irene die Göttin des Friedens, eine Tochter des Zeus, die den Wohlstand der Völker hütete.", "Die heilige Irene steht für unerschütterlichen Glauben, Geduld und geistige Stärke in schweren Zeiten.", "Eine Irene zeichnet sich durch Diplomatie, Sanftmut und die Fähigkeit aus, Harmonie in ihr Umfeld zu bringen."] }
+        };
+
+        let activeL = 'el';
+
+        function init() {
+            const overlay = document.getElementById('overlay');
+            
+            document.addEventListener('click', function(e) {
+                const flag = e.target.closest('.flag-btn');
+                if (flag) {
+                    activeL = flag.getAttribute('data-l');
+                    document.querySelectorAll('.flag-btn').forEach(f => f.classList.remove('active'));
+                    flag.classList.add('active');
+                    document.getElementById('n-val').textContent = repo[activeL].n;
+                    document.getElementById('i-val').textContent = repo[activeL].i;
+                    for(let i=0; i<4; i++) {
+                        document.getElementById('b'+i).textContent = repo[activeL].b[i];
+                    }
+                    return;
+                }
+
+                const menu = e.target.closest('.menu-btn');
+                if (menu) {
+                    const idx = menu.getAttribute('data-i');
+                    document.getElementById('p-t').textContent = repo[activeL].b[idx];
+                    document.getElementById('p-d').textContent = repo[activeL].d[idx];
+                    overlay.style.display = 'flex';
+                    return;
+                }
+
+                if (e.target.closest('.close-x') || e.target === overlay) {
+                    overlay.style.display = 'none';
+                }
+            }, true);
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+    </script>
+</body>
+</html>
